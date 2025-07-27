@@ -121,7 +121,7 @@ class _SignPageState extends BaseState<SignPage> {
             _bloc!.add(UserNameChange(text));
           },
 
-          prefixIcon: Icon(Icons.email_rounded),
+          prefixIcon: Icon(Icons.supervised_user_circle),
           hintText: S.current.hintEnterYourName,
           borderColor: AppColors.grey,
         ),
