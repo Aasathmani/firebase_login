@@ -7,6 +7,7 @@ import 'package:macro_global/src/application/bloc/home/home_event.dart';
 import 'package:macro_global/src/application/bloc/home/home_state.dart';
 import 'package:macro_global/src/presentation/core/theme/base_state.dart';
 import 'package:macro_global/src/presentation/core/theme/colors.dart';
+import 'package:macro_global/src/presentation/video_player/video_player_page.dart';
 import 'package:macro_global/src/presentation/widget/dialog/app_dialog.dart';
 
 class HomePage extends StatefulWidget {
@@ -97,7 +98,14 @@ class _HomePageState extends BaseState<HomePage> {
 
   Widget _getBodyLayout(BuildContext context, HomeState state) {
     if (state.imageFiles.isEmpty) {
-      return Center(child: Text(S.current.labelNoImagesAdded));
+      return Column(
+        children: [
+          Center(child: Text(S.current.labelNoImagesAdded)),
+          IconButton(onPressed: (){
+            Navigator.pushNamed(context, VideoPlayerPage.route);
+          }, icon: Icon(Icons.video_collection_outlined))
+        ],
+      );
     }
     return ListView.builder(
       itemCount: state.imageFiles.length,
